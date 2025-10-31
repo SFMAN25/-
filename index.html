@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطعم الذوق الرفيع | Fine Taste Restaurant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background-color: #000;
+      color: #d4af37;
+      text-align: center;
+    }
+    header {
+      background-color: rgba(0, 0, 0, 0.9);
+      padding: 20px;
+      border-bottom: 2px solid #d4af37;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    nav a {
+      color: #d4af37;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 60px 20px;
+    }
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .item {
+      border: 1px solid #d4af37;
+      padding: 15px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .item:hover {
+      background-color: #111;
+      transform: scale(1.05);
+    }
+    .gallery img {
+      width: 90%;
+      max-width: 300px;
+      margin: 10px;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+    }
+    footer {
+      background-color: #111;
+      padding: 20px;
+      border-top: 2px solid #d4af37;
+      color: #d4af37;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #d4af37;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    .btn:hover {
+      background-color: #b8952e;
+    }
+    #langToggle {
+      position: fixed;
+      bottom: 15px;
+      left: 15px;
+      background-color: #d4af37;
+      color: #000;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">🍴 مطعم الذوق الرفيع</h1>
+  <nav>
+    <a href="#home" id="nav-home">الرئيسية</a>
+    <a href="#menu" id="nav-menu">المنيو</a>
+    <a href="#gallery" id="nav-gallery">الصور</a>
+    <a href="#contact" id="nav-contact">تواصل</a>
+  </nav>
+</header>
+
+<section id="home">
+  <h2 id="welcome">مرحبًا بكم في مطعم الذوق الرفيع</h2>
+  <p id="desc">استمتع بتجربة طعام فريدة بنكهات عالمية وخدمة مميزة.</p>
+  <a href="https://wa.me/201000000000" target="_blank" class="btn" id="orderBtn">احجز طاولتك الآن</a>
+</section>
+
+<section id="menu">
+  <h2 id="menuTitle">قائمة الأطباق</h2>
+  <div class="menu-items">
+    <div class="item">
+      <h3>بيتزا مارغريتا</h3>
+      <p>80 ج.م</p>
+    </div>
+    <div class="item">
+      <h3>ستيك لحم</h3>
+      <p>150 ج.م</p>
+    </div>
+    <div class="item">
+      <h3>دجاج مشوي</h3>
+      <p>120 ج.م</p>
+    </div>
+    <div class="item">
+      <h3>باستا كريمي</h3>
+      <p>90 ج.م</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 id="galleryTitle">صور من المطعم</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Dish 1">
+    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Dish 2">
+    <img src="https://images.unsplash.com/photo-1606788075761-8a3b0e4b0a8f" alt="Dish 3">
+  </div>
+</section>
+
+<section id="contact">
+  <h2 id="contactTitle">تواصل معنا</h2>
+  <p id="contactText">📍 القاهرة - شارع الثورة<br>📞 0100 000 0000</p>
+  <a href="https://wa.me/201000000000" target="_blank" class="btn" id="contactBtn">راسلنا على واتساب</a>
+</section>
+
+<footer>
+  <p>© 2025 مطعم الذوق الرفيع - جميع الحقوق محفوظة</p>
+</footer>
+
+<button id="langToggle">EN</button>
+
+<script>
+  const langToggle = document.getElementById("langToggle");
+  let lang = "ar";
+  langToggle.onclick = () => {
+    if (lang === "ar") {
+      document.documentElement.dir = "ltr";
+      document.getElementById("title").textContent = "🍴 Fine Taste Restaurant";
+      document.getElementById("nav-home").textContent = "Home";
+      document.getElementById("nav-menu").textContent = "Menu";
+      document.getElementById("nav-gallery").textContent = "Gallery";
+      document.getElementById("nav-contact").textContent = "Contact";
+      document.getElementById("welcome").textContent = "Welcome to Fine Taste Restaurant";
+      document.getElementById("desc").textContent = "Enjoy a world-class dining experience with exquisite flavors.";
+      document.getElementById("orderBtn").textContent = "Book a Table";
+      document.getElementById("menuTitle").textContent = "Our Menu";
+      document.getElementById("galleryTitle").textContent = "Restaurant Gallery";
+      document.getElementById("contactTitle").textContent = "Contact Us";
+      document.getElementById("contactText").innerHTML = "📍 Cairo - Thawra St.<br>📞 +20 100 000 0000";
+      document.getElementById("contactBtn").textContent = "Chat on WhatsApp";
+      langToggle.textContent = "عربي";
+      lang = "en";
+    } else {
+      document.documentElement.dir = "rtl";
+      document.getElementById("title").textContent = "🍴 مطعم الذوق الرفيع";
+      document.getElementById("nav-home").textContent = "الرئيسية";
+      document.getElementById("nav-menu").textContent = "المنيو";
+      document.getElementById("nav-gallery").textContent = "الصور";
+      document.getElementById("nav-contact").textContent = "تواصل";
+      document.getElementById("welcome").textContent = "مرحبًا بكم في مطعم الذوق الرفيع";
+      document.getElementById("desc").textContent = "استمتع بتجربة طعام فريدة بنكهات عالمية وخدمة مميزة.";
+      document.getElementById("orderBtn").textContent = "احجز طاولتك الآن";
+      document.getElementById("menuTitle").textContent = "قائمة الأطباق";
+      document.getElementById("galleryTitle").textContent = "صور من المطعم";
+      document.getElementById("contactTitle").textContent = "تواصل معنا";
+      document.getElementById("contactText").innerHTML = "📍 القاهرة - شارع الثورة<br>📞 0100 000 0000";
+      document.getElementById("contactBtn").textContent = "راسلنا على واتساب";
+      langToggle.textContent = "EN";
+      lang = "ar";
+    }
+  };
+</script>
+
+</body>
+</html>
